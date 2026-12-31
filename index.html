@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanical Unit Converter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #edf3f5; color: #183342; }
+    main { max-width: 700px; margin: 40px auto; padding: 24px; }
+    h1 { line-height: 1.2; margin: 8px 0; }
+    .card { background: white; border: 1px solid #cbdde3; border-radius: 16px; padding: 24px; margin-top: 20px; }
+    .tag { color: #14665c; font-weight: 700; letter-spacing: .08em; font-size: .8rem; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 14px; }
+    input, select, button { font: inherit; border: 1px solid #a8bfc8; border-radius: 8px; padding: 10px; }
+    input, select { display: block; width: 100%; margin-top: 5px; background: white; color: #183342; }
+    button { background: #14665c; color: white; cursor: pointer; border: 0; }
+    .result { background: #123e48; color: white; overflow-wrap: anywhere; }
+    #answer { font-size: 2rem; font-weight: 700; }
+    #error { color: #a1202c; }
+    :focus-visible { outline: 3px solid #df8d28; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="tag">MECHANICAL ENGINEERING TOOL</div>
+  <h1>Unit Converter</h1>
+  <p>Convert common length, force, pressure and temperature units.</p>
+  <form id="converter" class="card">
+    <label>Measurement type<select id="category">
+      <option value="length">Length</option>
+      <option value="force">Force</option>
+      <option value="pressure">Pressure</option>
+      <option value="temperature">Temperature</option>
+    </select></label>
+    <label>Value<input id="value" type="number" step="any" value="1" required></label>
+    <div class="row">
+      <label>From<select id="from"></select></label>
+      <label>To<select id="to"></select></label>
+    </div>
+    <button type="submit">Convert</button>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <section class="card result" aria-live="polite">
+    <div>Converted value</div>
+    <div id="answer">1,000 mm</div>
+  </section>
+  <p>Choose a measurement type and units, enter a value, and press Convert.</p>
+</main>
+<script src="converter.js"></script>
+</body>
+</html>
